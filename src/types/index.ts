@@ -33,6 +33,13 @@ export interface DailyGoal {
   fat: number;
 }
 
+export interface WaterLog {
+  id: string;
+  amount: number;
+  logged_at: string;
+  created_at: string;
+}
+
 export interface DailySummary {
   total_calories: number;
   total_protein: number;

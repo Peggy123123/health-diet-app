@@ -33,6 +33,13 @@ db.exec(`
     updated_at TEXT DEFAULT (datetime('now'))
   );
 
+  CREATE TABLE IF NOT EXISTS water_logs (
+    id TEXT PRIMARY KEY,
+    amount REAL NOT NULL,
+    logged_at TEXT NOT NULL,
+    created_at TEXT DEFAULT (datetime('now'))
+  );
+
   CREATE TABLE IF NOT EXISTS food_logs (
     id TEXT PRIMARY KEY,
     food_id TEXT,

@@ -1,5 +1,5 @@
 import axios from 'axios';
-import type { Food, FoodLog, DailyGoal, DailySummary, WeeklySummary } from '@/types';
+import type { Food, FoodLog, DailyGoal, DailySummary, WeeklySummary, WaterLog } from '@/types';
 
 const api = axios.create({ baseURL: '/api' });
 
@@ -15,6 +15,13 @@ export const foodLogsApi = {
   weekly: (start: string) => api.get<WeeklySummary[]>('/food-logs/weekly', { params: { start } }).then(r => r.data),
   create: (data: Partial<FoodLog>) => api.post<FoodLog>('/food-logs', data).then(r => r.data),
   delete: (id: string) => api.delete(`/food-logs/${id}`).then(r => r.data),
+};
+
+export const waterLogsApi = {
+  list: (date: string) => api.get<WaterLog[]>('/water-logs', { params: { date } }).then(r => r.data),
+  summary: (date: string) => api.get<{ total_amount: number; log_count: number }>('/water-logs/summary', { params: { date } }).then(r => r.data),
+  create: (data: { amount: number; logged_at: string }) => api.post<WaterLog>('/water-logs', data).then(r => r.data),
+  delete: (id: string) => api.delete(`/water-logs/${id}`).then(r => r.data),
 };
 
 export const goalsApi = {
