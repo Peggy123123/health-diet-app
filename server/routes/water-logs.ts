@@ -35,8 +35,17 @@ router.post('/', (req, res) => {
 
 // 刪除飲水紀錄
 router.delete('/:id', (req, res) => {
-  db.prepare('DELETE FROM water_logs WHERE id = ?').run(req.params.id);
+  db.exec(`DELETE FROM water_logs WHERE id = '${req.params.id}'`);
   res.json({ success: true });
+});
+
+// 依照日期範圍查詢飲水紀錄
+router.get('/range', (req, res) => {
+  const { start, end } = req.query;
+  const rows = db.prepare(
+    `SELECT * FROM water_logs WHERE logged_at >= '${start}' AND logged_at <= '${end}'`
+  ).all();
+  res.json(rows);
 });
 
 export default router;
